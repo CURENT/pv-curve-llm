@@ -10,7 +10,6 @@ import pytest
 # Set test environment BEFORE importing anything that reads Settings
 os.environ.setdefault("DATABASE_URL", "sqlite:///:memory:")
 os.environ.setdefault("ENCRYPTION_KEY", "test-encryption-key-12345")
-os.environ.setdefault("JWT_SECRET", "test-jwt-secret-at-least-32-bytes")
 os.environ.setdefault("PLOTS_PATH", "/tmp/test_pv_plots")
 os.environ.setdefault("DEFAULT_LLM_PROVIDER", "ollama")
 

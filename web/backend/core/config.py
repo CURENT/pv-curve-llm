@@ -30,9 +30,8 @@ class Settings(BaseSettings):
     # Database
     database_url: str = "postgresql+psycopg2://pv:pv@localhost:5432/pvcurve"
 
-    # Security
+    # Security — encrypts LLM API keys stored in the DB
     encryption_key: str = ""
-    jwt_secret: str = secrets.token_hex(32)
 
     @model_validator(mode="after")
     def ensure_encryption_key(self) -> "Settings":

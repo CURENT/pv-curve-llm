@@ -7,7 +7,6 @@ REST + WebSocket API that wraps the existing CLI agent for web access.
 ```bash
 # From the project root (pv-curve-llm/)
 cp web/backend/.env.example web/backend/.env
-# Edit .env and fill in ENCRYPTION_KEY and JWT_SECRET
 
 # Install dependencies (uses the project's shared venv)
 pip install -r requirements.txt          # agent deps
@@ -28,7 +27,6 @@ Run the backend + React frontend together in a single container:
 ```bash
 # From the project root (pv-curve-llm/)
 cp web/backend/.env.example web/backend/.env
-# Edit web/backend/.env — set ENCRYPTION_KEY (JWT_SECRET is auto-generated)
 
 docker compose -f web/docker-compose.yml up --build
 ```
@@ -62,7 +60,6 @@ Copy `.env.example` to `.env` and fill in:
 |----------|---------|-------------|
 | `DATABASE_URL` | `postgresql+psycopg2://pv:pv@localhost:5432/pvcurve` | Postgres URL (`db` host inside Docker) |
 | `ENCRYPTION_KEY` | *(required)* | Secret key for encrypting API keys in DB |
-| `JWT_SECRET` | *(auto-generated)* | Secret for future JWT auth |
 | `PLOTS_PATH` | `plots` | Directory where PV curve PNGs are saved |
 | `DEFAULT_LLM_PROVIDER` | `openai` | `openai` or `ollama` |
 | `DEFAULT_OLLAMA_URL` | `http://localhost:11434` | Ollama base URL |

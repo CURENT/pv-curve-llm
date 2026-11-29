@@ -13,14 +13,13 @@ from sqlalchemy.orm import sessionmaker
 from web.backend.database.database import Base
 from web.backend.database.models import (
     UserSession,
-    User,
     Conversation,
     Message,
     PVCurve,
 )
 
 # Parents first, then children (FK order)
-TABLES = [UserSession, User, Conversation, Message, PVCurve]
+TABLES = [UserSession, Conversation, Message, PVCurve]
 
 
 def copy_all(src_url: str, dest_url: str) -> dict[str, int]:
