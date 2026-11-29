@@ -27,7 +27,7 @@ class Inputs(BaseModel):
     power_factor: float = Field(default=0.95, gt=0, le=1.0)
     voltage_limit: float = Field(default=0.4, gt=0, le=1.0)
     capacitive: bool = Field(default=False)
-    continuation: bool = Field(default=True)
+    continuation: bool = Field(default=False)
     # N-1 / N-k: list of (from_bus, to_bus) pairs, 1-based; e.g. [(2, 3), (3, 4)]
     contingency_lines: Optional[List[Tuple[int, int]]] = Field(default=None)
     # Override generator voltage setpoints before sweep; 1-based gen index -> vm_pu; e.g. {1: 1.05}

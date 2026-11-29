@@ -303,7 +303,7 @@ export default function ParameterPanel({ className = "" }: Props) {
         </div>
       </Field>
 
-      {/* ── Continuation ─────────────────────────────────────────────────── */}
+      {/* ── Continuation ───────────────────────────────────────────────────
       <Field label="Continuation Method"
         hint="Uses predictor-corrector for better accuracy near nose point">
         <label className="flex items-center gap-2 cursor-pointer">
@@ -315,7 +315,7 @@ export default function ParameterPanel({ className = "" }: Props) {
           />
           <span>{draft.continuation ? "Enabled" : "Disabled"}</span>
         </label>
-      </Field>
+      </Field> */}
 
       {/* ── Transmission line ─────────────────────────────────────────────── */}
       <Field

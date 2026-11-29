@@ -348,6 +348,22 @@ def test_missing_prompts_key(mock_display):
     with pytest.raises((KeyError, AttributeError)):
         parameter_agent(state, mock_llm, prompts)
 
+@patch('agent.nodes.parameter.display_executing_node')
+def test_parameter_change_clears_results(mock_display):
+    """Changing a parameter must clear old PV results so compare can't reuse them."""
+    initial_inputs = Inputs(power_factor=0.95)
+    api_result = InputModifier(modifications=[
+        ParameterModification(parameter="power_factor", value="0.9")
+    ])
+    mock_llm, _ = create_mock_llm(api_result)
+    prompts = get_base_prompts()
+    state = get_initial_state("Change power factor to 0.9", inputs=initial_inputs)
+    state["results"] = {"load_margin_mw": 2464.95}  # fake old analysis
+
+    result = parameter_agent(state, mock_llm, prompts)
+
+    assert result["inputs"].power_factor == pytest.approx(0.9)
+    assert result["results"] is None
 
 # --------------------------------------------------------------
 # Integration Tests (Real API)

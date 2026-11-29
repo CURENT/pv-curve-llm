@@ -180,5 +180,5 @@ def parameter_agent(state: State, llm, prompts):
         message=reply_content,
         timestamp=datetime.now()
     )
-    return {"messages": [reply], "inputs": new_inputs, "node_response": node_response}
+    return {"messages": [reply], "inputs": new_inputs, "results": None, "node_response": node_response}
 

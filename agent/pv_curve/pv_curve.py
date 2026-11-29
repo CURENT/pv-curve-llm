@@ -183,7 +183,7 @@ def generate_pv_curve(
     if grid not in CASE_MAP:
         raise ValueError(f"Unsupported grid '{grid}'. Choose from {list(CASE_MAP)}")
 
-    ss = andes.load(andes.get_case(CASE_MAP[grid]), setup=False)
+    ss = andes.load(andes.get_case(CASE_MAP[grid]), setup=False, config_option=["PV.pv2pq=1"])
 
     bus_indices = set(int(idx) for idx in ss.Bus.idx.v)
     if int(target_bus_idx) not in bus_indices:
@@ -200,8 +200,10 @@ def generate_pv_curve(
     p0_base, p0_target, q0_target = _build_targets(ss, max_scale, power_factor, capacitive)
 
     ss.CPF.config.step = float(step_size)
+    continuation = False  # force upper half only; keep param for later re-enable
     ss.CPF.config.stop_at = "FULL" if continuation else "NOSE"
-    ss.CPF.run(p0_target=p0_target, q0_target=q0_target)
+    pg_target = ss.PV.p.v * max_scale
+    ss.CPF.run(p0_target=p0_target, q0_target=q0_target, pg_target=pg_target)
 
     bus_uid = ss.Bus.idx2uid(int(target_bus_idx))
     lam = np.array(ss.CPF.lam, dtype=float)
