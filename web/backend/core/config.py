@@ -28,7 +28,7 @@ class Settings(BaseSettings):
     debug: bool = False
 
     # Database
-    database_path: str = "web_app.db"
+    database_url: str = "postgresql+psycopg2://pv:pv@localhost:5432/pvcurve"
 
     # Security
     encryption_key: str = ""

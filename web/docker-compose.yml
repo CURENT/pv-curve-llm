@@ -1,27 +1,42 @@
 services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: pv
+      POSTGRES_PASSWORD: pv
+      POSTGRES_DB: pvcurve
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pv -d pvcurve"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   web:
     build:
-      # Build context is the repo root so agent/ and web/ are both accessible
       context: ..
       dockerfile: web/Dockerfile
     ports:
       - "80:80"
     volumes:
-      # Persistent volume for SQLite DB and generated PV curve plots
       - pv_data:/data
-    # Load environment from the backend .env file (copy from .env.example first)
     env_file:
       - ./backend/.env
     environment:
-      # Override paths to point at the persistent volume inside the container
-      DATABASE_PATH: /data/web_app.db
+      DATABASE_URL: postgresql+psycopg2://pv:pv@db:5432/pvcurve
       PLOTS_PATH: /data/plots
+    depends_on:
+      db:
+        condition: service_healthy
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://localhost:80/health"]
       interval: 30s
       timeout: 5s
       retries: 3
       start_period: 15s
-
 volumes:
   pv_data:
+  pg_data:

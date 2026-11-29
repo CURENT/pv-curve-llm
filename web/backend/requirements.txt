@@ -5,6 +5,7 @@ websockets
 
 # Database
 sqlalchemy
+psycopg2-binary
 
 # Validation & settings
 pydantic
@@ -12,6 +13,11 @@ pydantic-settings
 
 # Security - API key encryption
 cryptography
+
+# Security - Hash passwords
+bcrypt
+PyJWT
+
 
 # Utilities
 python-multipart

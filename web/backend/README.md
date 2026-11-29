@@ -35,7 +35,8 @@ docker compose -f web/docker-compose.yml up --build
 
 Browse to **http://localhost:8080**.
 
-- `DATABASE_PATH` and `PLOTS_PATH` are overridden inside the container to `/data/web_app.db` and `/data/plots`, backed by a named Docker volume (`pv_data`).
+- Compose runs Postgres (`db`) and sets `DATABASE_URL` to `postgresql+psycopg2://pv:pv@db:5432/pvcurve`.
+- `PLOTS_PATH` is `/data/plots` inside the container (volume `pv_data`).
 - All other env vars are read from `web/backend/.env`.
 
 ---
@@ -59,7 +60,7 @@ Copy `.env.example` to `.env` and fill in:
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `DATABASE_PATH` | `web_app.db` | SQLite file path |
+| `DATABASE_URL` | `postgresql+psycopg2://pv:pv@localhost:5432/pvcurve` | Postgres URL (`db` host inside Docker) |
 | `ENCRYPTION_KEY` | *(required)* | Secret key for encrypting API keys in DB |
 | `JWT_SECRET` | *(auto-generated)* | Secret for future JWT auth |
 | `PLOTS_PATH` | `plots` | Directory where PV curve PNGs are saved |
@@ -176,7 +177,7 @@ cd pv-curve-llm
 python -m pytest web/test/backend/ -v
 ```
 
-Tests use an isolated in-memory SQLite database and do NOT touch your real `web_app.db`.
+Tests use an isolated in-memory SQLite database (`DATABASE_URL=sqlite:///:memory:`) and do NOT touch Postgres.
 
 ---
 
